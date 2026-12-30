@@ -396,6 +396,168 @@ body {
 
 .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
+/* ORDER DE FABRICATION (DÉDUCTION) */
+.hero-duration.negative { color: var(--rust-text); text-shadow: none; }
+
+.of-panel {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--rust);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  transition: background 0.25s var(--transition), border-color 0.2s var(--transition);
+}
+.of-panel:focus-within {
+  border-color: var(--border-rust);
+  box-shadow: 0 0 0 2px var(--rust-glow);
+}
+.of-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.of-panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-heading);
+}
+.of-minus-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--rust-soft);
+  border: 1px solid var(--border-rust);
+  color: var(--rust-text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.of-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--rust-text);
+  background: var(--rust-soft);
+  border: 1px solid var(--border-rust);
+  border-radius: 99px;
+  padding: 2px 9px;
+  font-variant-numeric: tabular-nums;
+}
+.of-badge.empty {
+  color: var(--text-muted);
+  background: transparent;
+  border-color: var(--border-subtle);
+}
+.of-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .of-controls {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.of-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 140px;
+}
+.of-input {
+  width: 100%;
+  min-height: 44px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0 38px 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-heading);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.2s var(--transition), box-shadow 0.2s var(--transition), background 0.2s var(--transition);
+}
+.of-input::placeholder {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+.of-input:focus {
+  border-color: var(--rust);
+  box-shadow: 0 0 0 3px var(--rust-glow);
+}
+.of-input.error {
+  border-color: var(--rust);
+  box-shadow: 0 0 0 3px var(--rust-glow);
+}
+.of-clear-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, background 0.15s;
+}
+.of-clear-btn.visible { display: inline-flex; }
+.of-clear-btn:hover { color: var(--rust-text); background: var(--rust-soft); }
+.of-quick-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.of-pill {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 99px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s var(--transition);
+  white-space: nowrap;
+}
+.of-pill:hover {
+  border-color: var(--border-rust);
+  color: var(--rust-text);
+  background: var(--rust-soft);
+}
+.of-pill:active { transform: scale(0.95); }
+.of-error-msg {
+  font-size: 0.65rem;
+  color: var(--rust-text);
+  font-family: var(--font-mono);
+  min-height: 14px;
+  margin-top: 4px;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    BUTTONS
 ═══════════════════════════════════════════════════════════════ */
@@ -894,7 +1056,7 @@ body {
     <div class="hero-primary">
       <div class="hero-duration" id="hero-duration" aria-live="polite" aria-atomic="true">0h00</div>
       <div class="hero-label-block">
-        <div class="hero-label">Total combiné</div>
+        <div class="hero-label" id="hero-label">Total combiné</div>
         <div class="hero-sublabel" id="hero-sublabel">0 saut actif</div>
       </div>
     </div>
@@ -916,6 +1078,39 @@ body {
         <span class="metric-value" id="metric-gap">—</span>
         <span class="metric-label">Écart sauté</span>
       </div>
+    </div>
+
+    <!-- ORDER DE FABRICATION (DÉDUCTION) -->
+    <div class="of-panel" role="group" aria-labelledby="of-label">
+      <div class="of-panel-header">
+        <label class="of-panel-title" id="of-label" for="of-input">
+          <span class="of-minus-dot" aria-hidden="true">−</span>
+          Order de Fabrication
+        </label>
+        <span class="of-badge empty" id="of-badge">Aucune déduction</span>
+      </div>
+      <div class="of-controls">
+        <div class="of-input-wrap">
+          <input
+            type="text"
+            class="of-input"
+            id="of-input"
+            placeholder="Temps à soustraire (ex. 1h00, 30m, 90)"
+            autocomplete="off"
+            inputmode="text"
+            aria-label="Order de Fabrication — temps à soustraire"
+          />
+          <button type="button" class="of-clear-btn" id="of-clear-btn" aria-label="Effacer Order de Fabrication" title="Effacer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="of-quick-pills">
+          <button type="button" class="of-pill" data-of-delta="15" aria-label="Ajouter 15 minutes à Order de Fabrication">+15 min</button>
+          <button type="button" class="of-pill" data-of-delta="30" aria-label="Ajouter 30 minutes à Order de Fabrication">+30 min</button>
+          <button type="button" class="of-pill" data-of-delta="60" aria-label="Ajouter 1 heure à Order de Fabrication">+1 h</button>
+        </div>
+      </div>
+      <div class="of-error-msg" id="of-error-msg" aria-live="polite"></div>
     </div>
 
     <div class="hero-actions">
@@ -1005,6 +1200,7 @@ body {
 let jumps = [];
 let sessionLog = [];
 let jumpIdCounter = 0;
+let ofRaw = ''; // Valeur saisie pour "Order de Fabrication"
 
 /* ───────────── UTILITAIRES ───────────── */
 
@@ -1093,6 +1289,59 @@ function fmtDuration(mins) {
   return `${h}h${String(m).padStart(2, '0')}`;
 }
 
+/** Formate une durée signée (ex: -30 → "−0h30") */
+function fmtSignedDuration(mins) {
+  if (mins === null || isNaN(mins)) return '—';
+  return (mins < 0 ? '−' : '') + fmtDuration(mins);
+}
+
+/** Analyse une durée à soustraire (ex: "1h00", "1h30", "1h", "90", "90m", "1:30", "1,5h") → minutes >= 0, ou null */
+function parseDuration(raw) {
+  if (raw === null || raw === undefined) return 0;
+  const s = String(raw).trim().toLowerCase().replace(/,/g, '.').replace(/\s+/g, '');
+  if (!s) return 0;
+
+  // "1h30", "1h", "0h45", "12h5"
+  const french = s.match(/^(\d{1,3})h(\d{1,2})?$/);
+  if (french) {
+    const h = parseInt(french[1], 10);
+    const m = french[2] !== undefined ? parseInt(french[2], 10) : 0;
+    if (m < 0 || m > 59) return null;
+    return h * 60 + m;
+  }
+
+  // "1.5h" / "1,5h"
+  const decHour = s.match(/^(\d+(?:\.\d+)?)h$/);
+  if (decHour) {
+    const hrs = parseFloat(decHour[1]);
+    if (isNaN(hrs) || hrs < 0) return null;
+    return Math.round(hrs * 60);
+  }
+
+  // "1:30", "01:00"
+  const colon = s.match(/^(\d{1,3}):(\d{2})$/);
+  if (colon) {
+    const h = parseInt(colon[1], 10);
+    const m = parseInt(colon[2], 10);
+    if (m < 0 || m > 59) return null;
+    return h * 60 + m;
+  }
+
+  // "90m", "90min", "30mn"
+  const minsMatch = s.match(/^(\d{1,4})(?:min|mn|m)$/);
+  if (minsMatch) {
+    return parseInt(minsMatch[1], 10);
+  }
+
+  // Entier seul traité comme des minutes ("0", "30", "90")
+  const bareMins = s.match(/^(\d{1,4})$/);
+  if (bareMins) {
+    return parseInt(bareMins[1], 10);
+  }
+
+  return null;
+}
+
 /** Formate des minutes → "HH:MM" pour l'input natif */
 function fmtTimeNative(totalMin) {
   if (totalMin === null) return '';
@@ -1166,7 +1415,7 @@ function getDefaultJumps() {
 }
 
 function computeSummary() {
-  let totalMins = 0;
+  let grossMins = 0;
   let validCount = 0;
   let totalGap = 0;
   let hasGap = false;
@@ -1179,7 +1428,7 @@ function computeSummary() {
 
   parsed.forEach(({ start, end }, i) => {
     const dur = jumpDuration(start, end);
-    if (dur !== null) { totalMins += dur; validCount++; }
+    if (dur !== null) { grossMins += dur; validCount++; }
 
     if (i < parsed.length - 1) {
       const nextStart = parsed[i + 1].start;
@@ -1192,7 +1441,12 @@ function computeSummary() {
     }
   });
 
-  return { totalMins, validCount, totalGap, hasGap };
+  const parsedOf = parseDuration(ofRaw);
+  const ofValid = parsedOf !== null;
+  const ofMins = ofValid ? parsedOf : 0;
+  const totalMins = grossMins - ofMins;
+
+  return { totalMins, grossMins, ofMins, ofValid, validCount, totalGap, hasGap };
 }
 
 /* ───────────── RENDU ───────────── */
@@ -1202,10 +1456,34 @@ function renderAll() {
   renderHero();
 }
 
+function updateOfUi(ofMins, ofValid) {
+  const input    = document.getElementById('of-input');
+  const badge    = document.getElementById('of-badge');
+  const errEl    = document.getElementById('of-error-msg');
+  const clearBtn = document.getElementById('of-clear-btn');
+  if (!input || !badge || !errEl || !clearBtn) return;
+
+  const hasText = ofRaw.trim() !== '';
+  clearBtn.classList.toggle('visible', hasText);
+  input.classList.toggle('error', hasText && !ofValid);
+  errEl.textContent = (hasText && !ofValid) ? 'Format non reconnu (ex. 1h00, 30m, 90)' : '';
+
+  if (!ofValid || ofMins === 0) {
+    badge.textContent = hasText && !ofValid ? 'Format invalide' : 'Aucune déduction';
+    badge.classList.add('empty');
+  } else {
+    badge.textContent = `−${fmtDuration(ofMins)} déduit`;
+    badge.classList.remove('empty');
+  }
+}
+
 function renderHero() {
-  const { totalMins, validCount, totalGap, hasGap } = computeSummary();
+  const { totalMins, grossMins, ofMins, ofValid, validCount, totalGap, hasGap } = computeSummary();
+
+  updateOfUi(ofMins, ofValid);
 
   const heroDur       = document.getElementById('hero-duration');
+  const heroLabel     = document.getElementById('hero-label');
   const heroSub       = document.getElementById('hero-sublabel');
   const metricDecimal = document.getElementById('metric-decimal');
   const metricMinutes = document.getElementById('metric-minutes');
@@ -1215,6 +1493,8 @@ function renderHero() {
   if (validCount === 0) {
     heroDur.textContent = '—';
     heroDur.classList.add('invalid');
+    heroDur.classList.remove('negative');
+    if (heroLabel) heroLabel.textContent = 'Total combiné';
     heroSub.textContent = 'Aucun saut valide';
     metricDecimal.textContent = '—';
     metricMinutes.textContent = '—';
@@ -1223,9 +1503,18 @@ function renderHero() {
     return;
   }
 
-  heroDur.textContent = fmtDuration(totalMins);
+  heroDur.textContent = fmtSignedDuration(totalMins);
   heroDur.classList.remove('invalid');
-  heroSub.textContent = plFr(validCount, 'saut actif', 'sauts actifs');
+  heroDur.classList.toggle('negative', totalMins < 0);
+
+  if (ofMins > 0) {
+    if (heroLabel) heroLabel.textContent = 'Total net';
+    heroSub.textContent = `${fmtDuration(grossMins)} − ${fmtDuration(ofMins)} (OF) · ${plFr(validCount, 'saut actif', 'sauts actifs')}`;
+  } else {
+    if (heroLabel) heroLabel.textContent = 'Total combiné';
+    heroSub.textContent = plFr(validCount, 'saut actif', 'sauts actifs');
+  }
+
   metricDecimal.textContent = toDecimal(totalMins) + ' h';
   metricMinutes.textContent = totalMins + ' min';
   metricJumps.textContent = validCount;
@@ -1538,22 +1827,67 @@ function removeJump(id) {
   renderAll();
 }
 
+/* ───────────── ORDER DE FABRICATION (ÉVÉNEMENTS) ───────────── */
+
+const ofInputEl = document.getElementById('of-input');
+const ofClearEl = document.getElementById('of-clear-btn');
+
+ofInputEl.addEventListener('input', () => {
+  ofRaw = ofInputEl.value;
+  renderHero();
+});
+
+ofInputEl.addEventListener('blur', () => {
+  const mins = parseDuration(ofRaw);
+  if (mins === null) return;
+  if (mins === 0) {
+    ofRaw = '';
+    ofInputEl.value = '';
+  } else {
+    ofRaw = fmtDuration(mins);
+    ofInputEl.value = ofRaw;
+  }
+  renderHero();
+});
+
+ofClearEl.addEventListener('click', () => {
+  ofRaw = '';
+  ofInputEl.value = '';
+  renderHero();
+  ofInputEl.focus();
+});
+
+document.querySelectorAll('[data-of-delta]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const delta = parseInt(btn.dataset.ofDelta, 10);
+    const current = parseDuration(ofRaw);
+    const base = current !== null ? current : 0;
+    const next = base + delta;
+    ofRaw = fmtDuration(next);
+    ofInputEl.value = ofRaw;
+    renderHero();
+  });
+});
+
 function resetJumps() {
   jumps = getDefaultJumps();
+  ofRaw = '';
+  if (ofInputEl) ofInputEl.value = '';
   renderAll();
-  showToast('↺ Sauts réinitialisés');
+  showToast('↺ Sauts et OF réinitialisés');
 }
 
 /* ───────────── COPIER LE RÉSULTAT ───────────── */
 
 document.getElementById('btn-copy-result').addEventListener('click', async () => {
-  const { totalMins, validCount } = computeSummary();
+  const { totalMins, grossMins, ofMins, validCount } = computeSummary();
   if (validCount === 0) { showToast('Aucun saut valide à copier'); return; }
   const chain = jumps
     .filter(j => parseTime(j.startRaw) !== null && parseTime(j.endRaw) !== null)
     .map(j => `${j.startRaw}→${j.endRaw}`)
     .join(' + ');
-  const text = `${fmtDuration(totalMins)} (${toDecimal(totalMins)} h / ${totalMins} min) — ${chain}`;
+  const ofPart = ofMins > 0 ? `Brut : ${fmtDuration(grossMins)} − OF : ${fmtDuration(ofMins)} — ` : '';
+  const text = `${fmtSignedDuration(totalMins)} (${toDecimal(totalMins)} h / ${totalMins} min) — ${ofPart}${chain}`;
   await copyToClipboard(text);
   showToast('✓ Copié dans le presse-papiers');
 });
@@ -1578,7 +1912,7 @@ document.getElementById('btn-copy-summary').addEventListener('click', copySummar
 document.getElementById('btn-clear-log').addEventListener('click', clearLog);
 
 function logSession() {
-  const { totalMins, validCount } = computeSummary();
+  const { totalMins, grossMins, ofMins, validCount } = computeSummary();
   if (validCount === 0) { showToast('⚠ Ajoutez au moins un saut valide'); return; }
 
   const title = document.getElementById('session-title').value.trim() || 'Session sans titre';
@@ -1587,9 +1921,9 @@ function logSession() {
     .map(j => `${j.startRaw}→${j.endRaw}${j.note ? ` (${j.note})` : ''}`)
     .join(' + ');
 
-  sessionLog.push({ id: Date.now(), title, chain, jumpsCount: validCount, totalMins, timestamp: new Date().toISOString() });
+  sessionLog.push({ id: Date.now(), title, chain, jumpsCount: validCount, grossMins, ofMins, totalMins, timestamp: new Date().toISOString() });
   saveLog(); renderLog();
-  showToast(`✓ Enregistré : ${fmtDuration(totalMins)}`);
+  showToast(`✓ Enregistré : ${fmtSignedDuration(totalMins)}`);
   document.getElementById('session-title').value = '';
 }
 
@@ -1626,14 +1960,15 @@ function renderLog() {
     const ts = new Date(entry.timestamp);
     const timeStr = ts.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
       + ' ' + ts.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    const ofMeta = entry.ofMins > 0 ? ` · −${fmtDuration(entry.ofMins)} OF` : '';
 
     el.innerHTML = `
       <div class="log-entry-body">
         <div class="log-entry-title">${escHtml(entry.title)}</div>
         <div class="log-entry-chain">${escHtml(entry.chain)}</div>
         <div class="log-entry-meta">
-          <span class="log-entry-duration">${fmtDuration(entry.totalMins)}</span>
-          <span class="log-entry-decimal">${toDecimal(entry.totalMins)} h · ${plFr(entry.jumpsCount, 'saut', 'sauts')}</span>
+          <span class="log-entry-duration">${fmtSignedDuration(entry.totalMins)}</span>
+          <span class="log-entry-decimal">${toDecimal(entry.totalMins)} h · ${plFr(entry.jumpsCount, 'saut', 'sauts')}${ofMeta}</span>
           <span class="log-entry-time">${timeStr}</span>
         </div>
       </div>
@@ -1648,7 +1983,7 @@ function renderLog() {
   wrap.appendChild(entriesDiv);
 
   const grandTotal = sessionLog.reduce((acc, e) => acc + e.totalMins, 0);
-  document.getElementById('grand-total-display').textContent = fmtDuration(grandTotal);
+  document.getElementById('grand-total-display').textContent = fmtSignedDuration(grandTotal);
   document.getElementById('grand-total-decimal').textContent = `${toDecimal(grandTotal)} h`;
   footer.style.display = 'block';
 
@@ -1666,11 +2001,12 @@ async function copySummary() {
   const lines = [
     '# ChronoGold — Résumé de session',
     '',
-    ...sessionLog.map((e, i) =>
-      `${i + 1}. **${e.title}** — ${fmtDuration(e.totalMins)} (${toDecimal(e.totalMins)} h)\n   ${e.chain}`
-    ),
+    ...sessionLog.map((e, i) => {
+      const ofLine = e.ofMins > 0 ? ` · Brut ${fmtDuration(e.grossMins ?? (e.totalMins + e.ofMins))} − OF ${fmtDuration(e.ofMins)}` : '';
+      return `${i + 1}. **${e.title}** — ${fmtSignedDuration(e.totalMins)} (${toDecimal(e.totalMins)} h${ofLine})\n   ${e.chain}`;
+    }),
     '',
-    `**Total général : ${fmtDuration(grandTotal)} (${toDecimal(grandTotal)} h)**`,
+    `**Total général : ${fmtSignedDuration(grandTotal)} (${toDecimal(grandTotal)} h)**`,
   ];
   await copyToClipboard(lines.join('\n'));
   showToast('✓ Résumé copié en Markdown');

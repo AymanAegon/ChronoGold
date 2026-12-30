@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chronogold-v3';
+const CACHE_NAME = 'chronogold-v4';
 const ASSETS_TO_CACHE = [
   '/',
   '/manifest.json',
